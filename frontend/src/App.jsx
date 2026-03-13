@@ -1,23 +1,24 @@
-import { Routes, Route, Link, useNavigate } from "react-router-dom";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Profile from "./pages/Profile";
-import EditProfile from "./pages/EditProfile";
+import { Link, Route, Routes, useNavigate } from "react-router-dom";
+import "./App.css";
 import ProtectedRoute from "./components/ProtectedRoute";
+import EditProfile from "./pages/EditProfile";
+import Login from "./pages/Login";
+import Profile from "./pages/Profile";
+import Register from "./pages/Register";
+import { clearSession, getToken } from "./utils/session";
 
 function App() {
   const navigate = useNavigate();
-  const token = localStorage.getItem("token");
+  const token = getToken();
 
   const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    clearSession();
     navigate("/login");
   };
 
   return (
-    <div style={{ padding: 20, fontFamily: "Arial" }}>
-      <nav style={{ display: "flex", gap: 10, marginBottom: 20 }}>
+    <main className="layout">
+      <nav className="nav">
         <Link to="/">Inicio</Link>
         {!token && <Link to="/login">Login</Link>}
         {!token && <Link to="/register">Register</Link>}
@@ -29,26 +30,10 @@ function App() {
         <Route path="/" element={<h1>UsuarioApp JWT</h1>} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-
-        <Route
-          path="/profile"
-          element={
-            <ProtectedRoute>
-              <Profile />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/profile/edit"
-          element={
-            <ProtectedRoute>
-              <EditProfile />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+        <Route path="/profile/edit" element={<ProtectedRoute><EditProfile /></ProtectedRoute>} />
       </Routes>
-    </div>
+    </main>
   );
 }
 

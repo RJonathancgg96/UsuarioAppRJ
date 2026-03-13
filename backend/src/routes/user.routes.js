@@ -1,9 +1,17 @@
-const router = require('express').Router();
-const protect = require('../middleware/auth.middleware');
-const { getProfile, updateProfile, deleteProfile } = require('../controllers/user.controller');
+const router = require("express").Router();
+const protect = require("../middleware/auth.middleware");
+const validate = require("../middleware/validate.middleware");
+const { updateProfileSchema } = require("../schemas/user.schema");
+const {
+  getProfile,
+  updateProfile,
+  deleteProfile,
+} = require("../controllers/user.controller");
 
-router.get('/profile', protect, getProfile);
-router.put('/profile', protect, updateProfile);
-router.delete('/profile', protect, deleteProfile);
+router
+  .route("/profile")
+  .get(protect, getProfile)
+  .put(protect, validate(updateProfileSchema), updateProfile)
+  .delete(protect, deleteProfile);
 
 module.exports = router;
